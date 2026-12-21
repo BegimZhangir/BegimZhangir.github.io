@@ -6,6 +6,8 @@ lang: en
 # Dates are Hong Kong time, so something dated today is published today.
 timezone: Asia/Hong_Kong
 theme: null
+sass:
+  style: compressed
 
 # Essays live in _essays/, short posts in _posts/. See README.md.
 collections:
