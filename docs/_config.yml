@@ -1,41 +1,22 @@
 title: Zhangir Begim
-email: zhanrocks@gmail.com
-instagram_username: zhanrocks
-youtube_handle: zhanrocks
-description: "Zhangir Begim, Mechanical Engineering student at The Hong Kong Polytechnic University."
-lang: en
-# Dates (post dates, "now" at build time) are in the author's local time, so a post
-# dated today is published even while it is still yesterday in UTC.
-timezone: Asia/Hong_Kong
-baseurl: ""
+description: "Zhangir Begim is an undergraduate Mechanical Engineering student at the Hong Kong Polytechnic University. He is a graduate of Nazarbayev Intellectual School Astana."
 url: "https://begim.net"
-repository: BegimZhangir/BegimZhangir.github.io
-
-author:
-  name: Zhangir Begim
-  email: zhanrocks@gmail.com
-  uri: https://begim.net/
-
-# Blog posts live in _posts/ (YYYY-MM-DD-slug.html) and are served at /blog/slug/
-permalink: /blog/:title/
-
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
-      sheet: Blog
-
-sass:
-  style: compressed
-
+baseurl: ""
+lang: en
+# Dates are Hong Kong time, so something dated today is published today.
+timezone: Asia/Hong_Kong
 theme: null
 
-plugins:
-  - jekyll-redirect-from
+# Essays live in _essays/, short posts in _posts/. See README.md.
+collections:
+  essays:
+    output: true
+    permalink: /essays/:title/
 
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - vendor
+defaults:
+  - scope: { path: "", type: essays }
+    values: { layout: post }
+  - scope: { path: "", type: posts }
+    values: { layout: post, permalink: "/posts/:title/" }
+
+exclude: [Gemfile, Gemfile.lock, vendor]

@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #ddd;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  max-width: 39rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 9vh, 6rem) 1.5rem 6rem;
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+p { margin: 0 0 1.1em; text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #aaa;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Home */
+.site-name {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.site-name a { text-decoration: none; }
+
+section { margin-top: 2.75rem; }
+section h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.links { margin: 0; padding: 0; list-style: none; }
+.links li { margin: 0.5rem 0; }
+.empty { margin: 0; color: var(--muted); }
+
+/* Essays and short posts */
+.post-title {
+  margin: 3.5rem 0 1rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.post-date { margin-bottom: 2rem; color: var(--muted); }
+
+.post-body h2 { margin: 2.5em 0 0.6em; font-size: 1.375rem; letter-spacing: -0.01em; }
+.post-body h3 { margin: 2em 0 0.5em; font-size: 1.0625rem; }
+.post-body ul, .post-body ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+.post-body li { margin: 0.35em 0; }
+.post-body blockquote { margin: 1.5em 0; padding-left: 1.2em; border-left: 2px solid var(--line); }
+.post-body img { display: block; max-width: 100%; height: auto; margin: 2em auto; }
+.post-body hr { margin: 2.5em 0; border: 0; border-top: 1px solid var(--line); }
+.post-body pre { overflow-x: auto; padding: 1em; background: #f6f6f6; line-height: 1.45; }
+.post-body code { font: 0.875em ui-monospace, Menlo, Consolas, monospace; }
+.post-body table { display: block; overflow-x: auto; margin: 1.5em 0; border-collapse: collapse; }
+.post-body th, .post-body td { padding: 0.4em 1em 0.4em 0; border-bottom: 1px solid var(--line); text-align: left; }
+.post-body sup { font-size: 0.75em; line-height: 0; }
+.footnotes { margin-top: 3.5em; padding-top: 1em; border-top: 1px solid var(--line); font-size: 0.9375rem; }

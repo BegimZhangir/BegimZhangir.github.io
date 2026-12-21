@@ -1,43 +1,32 @@
 ---
 layout: default
-title: Home
-permalink: /
-redirect_from:
-  - /about/
 ---
+{% assign essays = site.essays | sort: "date" | reverse %}
+<main>
+  <h1 class="site-name">{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
 
-<header class="titlerow">
-  <h1 class="bigname">Zhangir Begim</h1>
-</header>
+  <section>
+    <h2>Essays</h2>
+    {% if essays.size > 0 %}
+    <ul class="links">
+      {% for essay in essays %}<li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No essays yet.</p>
+    {% endif %}
+  </section>
 
-<div class="datatable">
-  <section class="cell cell-about" aria-labelledby="about">
-    <h2 id="about">About:</h2>
-    <p class="prose-cell">
-      I am a Mechanical Engineering student at The Hong Kong Polytechnic University.
-      My interests include automotive and aerospace engineering.
-    </p>
+  <section>
+    <h2>Short posts</h2>
+    {% if site.posts.size > 0 %}
+    <ul class="links">
+      {% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No short posts yet.</p>
+    {% endif %}
   </section>
-  <section class="cell" aria-labelledby="contact">
-    <h2 id="contact">Contact:</h2>
-    <dl class="kv">
-      <dt>Email</dt>
-      <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
-      <dt>Instagram</dt>
-      <dd><a href="https://www.instagram.com/{{ site.instagram_username }}/">@{{ site.instagram_username }}</a></dd>
-      <dt>YouTube</dt>
-      <dd><a href="https://www.youtube.com/@{{ site.youtube_handle }}">@{{ site.youtube_handle }}</a></dd>
-    </dl>
-  </section>
-</div>
-
-<div class="lower">
-  <figure class="fig">
-    {% include airfoil.svg %}
-    <figcaption id="fig1-cap">Fig. 1 — NACA 2412 airfoil section</figcaption>
-  </figure>
-  <section class="revblock" aria-labelledby="important">
-    <h2 id="important">Important posts:</h2>
-    {% include important-table.html limit=3 %}
-  </section>
-</div>
+</main>

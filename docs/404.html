@@ -1,10 +1,10 @@
 ---
-layout: page
-title: Not found
-sheet: "404"
-doc: ZB-404
+layout: default
+title: Page not found
 permalink: /404.html
 ---
-
-<p>No document is filed at this address. It may have moved, or the address may be incorrect.</p>
-<p><a href="{{ '/' | relative_url }}">Return to the home sheet →</a></p>
+<header class="site-name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
+<main>
+  <h1 class="post-title">Page not found</h1>
+  <p>There is nothing at this address. <a href="{{ '/' | relative_url }}">Go to the home page</a></p>
+</main>
