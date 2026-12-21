@@ -45,15 +45,6 @@ a:hover { text-decoration-color: currentColor; }
 }
 .site-name a { text-decoration: none; }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 section { margin-top: 2.75rem; }
 section h2 {
   margin: 0 0 0.6rem;
