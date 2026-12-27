@@ -5,7 +5,7 @@ description: "Or why you shouldn't be pessimistic about the rest of the space in
 
 I've recently stumbled upon this [post](https://www.briantimar.com/starship-cost) by Brian Timar, which gives an argument for why increased launch demand from space datacenters will result in Starship launch prices being far above its launch costs, since the price per kilogram of a customer payload has to match or exceed the net present value (NPV) of a kilogram of compute to space[^1]. I see some issues with this line of reasoning.
 
-First, let's make some rough cost assumptions for a launch of 98 tons of compute on Starship.
+First, let's make some rough cost assumptions for a launch of 98 tons of compute on Starship (100-ton capacity).
 
 - Launch cost: [$10M](https://www.businessinsider.com/elon-musk-spacex-starship-rocket-update-flight-cost-million-2022-2)
 - Compute system cost: [$8M per satellite](https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/) * 42 satellites = $336M
