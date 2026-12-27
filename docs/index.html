@@ -11,7 +11,7 @@ layout: default
     <h2>Essays</h2>
     {% if essays.size > 0 %}
     <ul class="links">
-      {% for essay in essays %}<li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a></li>
+      {% for essay in essays %}<li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a> <time datetime="{{ essay.date | date: '%Y-%m-%d' }}">{{ essay.date | date: "%b %Y" }}</time></li>
       {% endfor %}
     </ul>
     {% else %}
@@ -23,7 +23,7 @@ layout: default
     <h2>Short posts</h2>
     {% if site.posts.size > 0 %}
     <ul class="links">
-      {% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+      {% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time></li>
       {% endfor %}
     </ul>
     {% else %}

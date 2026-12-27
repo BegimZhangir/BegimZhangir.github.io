@@ -11,3 +11,5 @@ layout: default
     </div>
   </article>
 </main>
+{% if content contains 'class="footnote"' %}<script>
+{% include footnotes.js %}</script>{% endif %}
