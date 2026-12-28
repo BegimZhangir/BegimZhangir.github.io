@@ -1,0 +1,17 @@
+---
+title: "Launch scarcity vs. capital scarcity"
+description: "Will Starship sell launches for cheap or for a high price?"
+---
+
+In this post, I want to run through a thought exercise about launch pricing. Do not treat the cost and revenue figures in the post particularly seriously, as they are just there to demonstrate reasoning. **Suppose** that SpaceX has been launching and reusing Starships at a high rate. Each launch carries 100,000 kilograms of Starlink satellites. Let's make some rough assumptions regarding the expenditure on such a launch:
+
+- Launch costs: $10 million
+- Satellite costs: $60 million
+
+Analysts have estimated a Starlink launch could earn $400 million in annual revenue, or $2 billion over a Starlink satellite's 5-year lifespan. These figures suggest that a kilogram of Starlink satellites cost $700 to get into orbit, but generate $20,000 in lifetime revenue.
+
+If SpaceX were to start selling launches to external customers with this analysis in mind, it would make sense to sell at a price of $19,300 per kilogram or higher. This would exceed Falcon 9's current pricing of $4,000 per kilogram. However, we can analyze their internal launches from a separate perspective. They are inputting $70 million in capital to make $2 billion in revenue, or $29 in revenue per $1 in spending. This would suggest that they should price a $10 million Starship launch at >$290 million, meaning pricing at $2,900 per kilogram or higher.
+
+The reason both analyses produce differing pricing targets is because the former assumes launch scarcity while the latter assumes capital scarcity. If you care about whether launch prices will drop for the space industry outside SpaceX, the question becomes whether launches or capital become scarce for them as they start scaling Starship.
+
+My guess is that it heavily depends on how much the space industry is willing to take risks and grow. Currently, there are about 40 customer Falcon 9 launches being sold every year, for about $70 million per flight. The entire rest of the space industry is likely only capable of supplying about $2-5 billion in annual earnings, no matter how capital efficient launching on Starship is. To provide meaningful buffer during periods of capital scarcity for SpaceX's data center and connectivity segments, the entire rest of the space industry has to grow by 10-100 times. Otherwise, it makes less and less economic sense for SpaceX to sell Starship launches for meaningfully lower prices than they do with Falcon 9. My hope is that SpaceX will take a short term hit and offer Starship launches for 3-5x their marginal cost, which would still drop the price per kilogram to orbit by an order of magnitude, providing the rest of the space industry an environment conducive to growth and discovery of new economic opportunities. In the long run, a diverse space economy would be beneficial for SpaceX and humanity as a whole.
