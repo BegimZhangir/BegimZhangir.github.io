@@ -14,17 +14,20 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  /* Everything is sized in rem, so the whole page grows with the window:
+     body text is 18px on phones, 20px on laptops and 22px on large screens. */
+  font-size: clamp(100%, calc(88.9% + 0.278vw), 122.2%);
   background: #fff;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  max-width: 40rem;
+  max-width: 50.25rem;
   margin: 0 auto;
   padding: clamp(2rem, 9vh, 6rem) 1.5rem 7rem;
   color: var(--ink);
-  font: 400 1.125rem/1.6 "Helvetica Neue", Heros, Arial, sans-serif;
+  font: 400 1.125rem/1.65 "Helvetica Neue", Heros, Arial, sans-serif;
   font-kerning: normal;
   /* Lets Windows place letters at fractions of a pixel, for even spacing. */
   text-rendering: geometricPrecision;
