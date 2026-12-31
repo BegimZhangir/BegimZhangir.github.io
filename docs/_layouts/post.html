@@ -4,7 +4,7 @@ layout: default
 {% comment %} The contents list is made from the ## headings. {% endcomment %}
 {% assign sections = content | split: '<h2 id="' %}
 <script>document.documentElement.className = 'script'</script>
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="container">
     <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
     {% if sections.size > 1 %}<button type="button" class="contents-button" aria-label="Contents" aria-controls="contents" aria-expanded="true"><svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><svg class="menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>{% endif %}
@@ -27,6 +27,7 @@ layout: default
 {% assign notes = '<div class="footnotes" role="doc-endnotes">' %}{% capture notes_heading %}{{ notes }}<h2 class="footnotes-heading">Footnotes</h2>{% endcapture %}{{ content | replace: notes, notes_heading }}
     </div>
   </article>
+  {% comment %} Nothing may have the id "top": browsers then scroll to the very top. {% endcomment %}
   <p class="back-to-top"><a href="#top">Back to top</a></p>
 </main>
 <script>
