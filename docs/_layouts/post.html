@@ -1,15 +1,35 @@
 ---
 layout: default
 ---
-<header class="site-name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
-<main>
+{% comment %} The contents list is made from the ## headings. {% endcomment %}
+{% assign sections = content | split: '<h2 id="' %}
+<script>document.documentElement.className = 'script'</script>
+<header class="site-header" id="top">
+  <div class="container">
+    <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
+    {% if sections.size > 1 %}<button type="button" class="contents-button" aria-label="Contents" aria-controls="contents" aria-expanded="true"><svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><svg class="menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>{% endif %}
+  </div>
+</header>
+{% if sections.size > 1 %}
+<nav class="contents" id="contents" aria-labelledby="contents-heading">
+  <h2 id="contents-heading">Contents</h2>
+  <ul>
+    {% for section in sections offset: 1 %}{% assign heading = section | split: '</h2>' | first %}{% assign tag = heading | split: '>' | first | append: '>' %}<li><a href="#{{ heading | split: '"' | first }}">{{ heading | remove_first: tag | strip_html }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+<main class="container">
   <article>
     <h1 class="post-title">{{ page.title | escape }}</h1>
     <p class="post-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %Y" }}</time></p>
     <div class="post-body">
-{{ content }}
+{% assign notes = '<div class="footnotes" role="doc-endnotes">' %}{% capture notes_heading %}{{ notes }}<h2 class="footnotes-heading">Footnotes</h2>{% endcapture %}{{ content | replace: notes, notes_heading }}
     </div>
   </article>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
 </main>
-{% if content contains 'class="footnote"' %}<script>
-{% include footnotes.js %}</script>{% endif %}
+<script>
+{% include page.js %}
+setUpPage(document, window).refresh();
+</script>

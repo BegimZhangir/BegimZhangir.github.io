@@ -7,7 +7,7 @@ lang: en
 timezone: Asia/Hong_Kong
 theme: null
 kramdown:
-  footnote_backlink: "↑"
+  footnote_backlink: "↩︎"
 sass:
   style: compressed
 

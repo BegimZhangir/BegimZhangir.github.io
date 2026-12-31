@@ -2,16 +2,17 @@
 layout: default
 ---
 {% assign essays = site.essays | sort: "date" | reverse %}
-<main>
-  <h1 class="site-name">{{ site.title }}</h1>
-  <p>{{ site.description }}</p>
-  <p><a href="mailto:zhanrocks@gmail.com">Email</a></p>
+<header class="site-header">
+  <div class="container"><h1 class="site-name">{{ site.title }}</h1></div>
+</header>
+<main class="container">
+  <p class="intro">{{ site.description }}</p>
 
-  <section>
+  <section class="group">
     <h2>Essays</h2>
     {% if essays.size > 0 %}
-    <ul class="links">
-      {% for essay in essays %}<li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a> <time datetime="{{ essay.date | date: '%Y-%m-%d' }}">{{ essay.date | date: "%b %Y" }}</time></li>
+    <ul>
+      {% for essay in essays %}<li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a></li>
       {% endfor %}
     </ul>
     {% else %}
@@ -19,15 +20,22 @@ layout: default
     {% endif %}
   </section>
 
-  <section>
+  <section class="group">
     <h2>Short posts</h2>
     {% if site.posts.size > 0 %}
-    <ul class="links">
-      {% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time></li>
+    <ul>
+      {% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
       {% endfor %}
     </ul>
     {% else %}
     <p class="empty">No short posts yet.</p>
     {% endif %}
+  </section>
+
+  <section class="group">
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:zhanrocks@gmail.com">Email</a></li>
+    </ul>
   </section>
 </main>
